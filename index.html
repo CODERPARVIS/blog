@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>devlog — engineering notes</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <div class="header-inner">
+      <button id="logo-btn" class="logo-btn">
+        <div class="logo-icon"><div class="logo-dot"></div></div>
+        <span class="logo-text">devlog</span>
+      </button>
+      <div class="header-actions">
+        <div class="search-wrap" id="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="search-input" placeholder="search posts..." />
+        </div>
+        <button id="new-post-btn" class="btn-primary">+ new post</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="app">
+
+    <!-- LIST VIEW -->
+    <section id="view-list" class="view active">
+      <div class="list-hero">
+        <h1 class="hero-title">Engineering notes.</h1>
+        <p class="hero-sub" id="post-count">0 posts · systems, languages, and the web</p>
+      </div>
+      <div id="posts-container"></div>
+      <p id="no-results" class="no-results hidden">no posts found.</p>
+    </section>
+
+    <!-- POST VIEW -->
+    <section id="view-post" class="view">
+      <div class="post-content-wrap">
+        <button class="back-btn" id="back-from-post">← back</button>
+        <div id="post-meta" class="post-meta"></div>
+        <h1 id="post-title" class="post-title"></h1>
+        <div id="post-body" class="post-body"></div>
+        <div class="post-actions">
+          <button class="btn-ghost" id="edit-post-btn">edit post</button>
+          <button class="btn-danger" id="delete-post-btn">delete</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITOR VIEW -->
+    <section id="view-editor" class="view">
+      <div class="editor-wrap">
+        <div class="editor-header">
+          <h2 id="editor-title" class="editor-heading">New post</h2>
+          <button class="back-btn" id="cancel-editor">cancel</button>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Tag</label>
+          <div id="tag-selector" class="tag-selector"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Title</label>
+          <input type="text" id="input-title" class="field-input" placeholder="Post title..." />
+        </div>
+
+        <div class="field">
+          <label class="field-label">Excerpt</label>
+          <textarea id="input-excerpt" class="field-input" rows="3" placeholder="Short summary..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Content</label>
+          <textarea id="input-content" class="field-input" rows="12" placeholder="Write your post..."></textarea>
+        </div>
+
+        <button id="save-post-btn" class="btn-publish">Publish post</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
